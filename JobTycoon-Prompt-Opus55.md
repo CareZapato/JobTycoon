@@ -10,20 +10,20 @@ La referencia pixel art marca composición y estilo. El primer pueblo es chico: 
 
 No conviene hacer todo con Opus. Opus cobra caro el texto largo y el relleno, y rehacer una pantalla o una hoja de sprites no se beneficia de ese modelo. Lo que sale caro de verdad es equivocarse en las reglas: la cola de la faena, el cobro, la cuenta de TikTok y las dependencias entre Pesca y Agua.
 
-Opus trabaja en sesiones cortas, sobre un brief cerrado. El resto del código lo rellena otro modelo siguiendo el contrato que Opus dejó. Los PNG no los genera ningún modelo de código: se dibujan o se piden a un generador con `docs/art/asset-contract.md`.
+En el selector del chat, **Opus 5.5** se usa en las sesiones cortas de reglas. **Composer 2.5** rellena pantallas y datos siguiendo ese contrato. Los PNG no los genera ningún modelo del chat: se dibujan o se piden a un generador con `docs/art/asset-contract.md`.
 
-| Paso | Quién lo programa | Qué se construye, en cristiano | Listo cuando |
+| Paso | Modelo en el chat | Qué se construye, en cristiano | Listo cuando |
 |---|---|---|---|
-| 1 | Modelo barato | Este plan y la lista de dibujos. Todavía no hay juego | Esos archivos están guardados |
-| 2 | Opus | Lo mínimo jugable: guardar al jugador de TikTok, mover una caja de pescado por las mesas, pagarle, y un chat de mentira para probar `!turno` sin abrir un Live | Alguien de prueba cobra y, al cerrar y abrir el juego, sigue con sus fichas |
-| 3 | Modelo barato | La pantalla: título, mesas de Pesca y los letreros «Viendo» y «Turno abierto». Con rectángulos de color, sin dibujos finales | Se ve la faena en vertical |
-| 4 | Opus, solo si el paso 3 rompió las reglas | La mesa vacía, el ayudante automático y el cambio de puesto entre dos personas. Que una caja se pague una sola vez | Eso funciona y no se reescribe el resto |
-| 5 | Modelo barato | La faena de Agua y la ampliación de Pesca (el lavado), copiando cómo ya funciona Pesca | Están en los datos del juego |
-| 6 | Opus, corto | Revisar dos reglas finas: un bidón de agua no se vende y se gasta a la vez, y una mejora comprada en la web entra en el próximo turno | Hay una prueba de esas dos cosas |
-| 7 | Modelo barato | La página del personaje: entrar con TikTok, gastar fichas, mejorar tareas y equipar un accesorio | Comprar algo no cambia el turno que ya está en curso |
-| 8 | Opus, corto | Conectar el chat de verdad (TikFinity) y unir esa persona con la que entra por la web | El chat de mentira y el Live real hacen lo mismo |
-| 9 | Quien dibuje, o un generador de imágenes | Los sprites. Opus no los dibuja | Las medidas coinciden con la lista |
-| 10 | Modelo barato | Poner esos dibujos en el juego y el zoom de acercar una mesa | Cambiar un dibujo no obliga a tocar las reglas |
+| 1 | Ya está hecho | Este plan y la lista de dibujos. Todavía no hay juego | Esos archivos están guardados |
+| 2 | Opus 5.5 | Lo mínimo jugable: guardar al jugador de TikTok, mover una caja de pescado por las mesas, pagarle, y un chat de mentira para probar `!turno` sin abrir un Live | Alguien de prueba cobra y, al cerrar y abrir el juego, sigue con sus fichas |
+| 3 | Composer 2.5 | La pantalla: título, mesas de Pesca y los letreros «Viendo» y «Turno abierto». Con rectángulos de color, sin dibujos finales | Se ve la faena en vertical |
+| 4 | Opus 5.5, solo si el paso 3 rompió las reglas | La mesa vacía, el ayudante automático y el cambio de puesto entre dos personas. Que una caja se pague una sola vez | Eso funciona y no se reescribe el resto |
+| 5 | Composer 2.5 | La faena de Agua y la ampliación de Pesca (el lavado), copiando cómo ya funciona Pesca | Están en los datos del juego |
+| 6 | Opus 5.5 | Revisar dos reglas finas: un bidón de agua no se vende y se gasta a la vez, y una mejora comprada en la web entra en el próximo turno | Hay una prueba de esas dos cosas |
+| 7 | Composer 2.5 | La página del personaje: entrar con TikTok, gastar fichas, mejorar tareas y equipar un accesorio | Comprar algo no cambia el turno que ya está en curso |
+| 8 | Opus 5.5 | Conectar el chat de verdad (TikFinity) y unir esa persona con la que entra por la web | El chat de mentira y el Live real hacen lo mismo |
+| 9 | Ninguno. Generador de imágenes | Los sprites. Opus 5.5 no los dibuja | Las medidas coinciden con la lista |
+| 10 | Composer 2.5 | Poner esos dibujos en el juego y el zoom de acercar una mesa | Cambiar un dibujo no obliga a tocar las reglas |
 
 Cada paso se hace en un chat nuevo. El texto para pegar está en «Textos para pegar en cada chat», al final de este archivo. No se pega este documento entero ni el contrato de arte. No se le pide a ningún chat que pinte sprites.
 
@@ -143,7 +143,7 @@ El paso 1 ya está hecho: es esta documentación, guardada en GitHub.
 
 1. Clona https://github.com/CareZapato/JobTycoon y abre esa carpeta en Cursor.
 2. Abre un chat nuevo. No sigas en el chat del paso anterior.
-3. Elige el modelo que indica el paso, antes de pegar.
+3. En el selector del chat elige el modelo que está al lado de ese paso: Opus 5.5 o Composer 2.5. Elígelo antes de pegar.
 4. Copia solo el bloque de ese paso, en «Textos para pegar en cada chat».
 5. Pégalo, adjunta la imagen solo si el bloque lo pide, y envía.
 6. Prueba lo que dice la columna «Listo cuando». Si se cumple, haz commit en `main` y súbelo. El mensaje del commit lleva el número de paso.
@@ -152,7 +152,7 @@ El paso 9 no es un chat de Cursor. Es una generación de imágenes, hoja por hoj
 
 ## Textos para pegar en cada chat
 
-### Paso 2 — chat nuevo, modelo Opus
+### Paso 2 — Opus 5.5
 
 Adjunta la imagen de referencia. Es solo composición: el chat no tiene que redibujarla.
 
@@ -176,7 +176,7 @@ Implementa en esta sesión:
 No conectes todavía el chat real, ni la página del personaje, ni Agua, ni el lavado, ni el zoom. Deja sitio en los datos para eso. Incluye una prueba: entra un jugador, se crea su cuenta, completa un pedido, cobra, se reinicia el juego y conserva las fichas. Un segundo !turno del mismo userId no crea otra cuenta ni otro puesto.
 ```
 
-### Paso 3 — chat nuevo, modelo barato
+### Paso 3 — Composer 2.5
 
 ```text
 Trabaja en este repositorio. No cambies las reglas de la simulación ni la cuenta del jugador.
@@ -188,7 +188,7 @@ Dibuja las mesas de Pesca (Recepción, Selección y Calibrado) como rectángulos
 Al terminar, deja el juego arrancando en Windows y dime cómo verlo.
 ```
 
-### Paso 4 — chat nuevo, modelo Opus, solo si el paso 3 rompió estas reglas
+### Paso 4 — Opus 5.5, solo si el paso 3 rompió estas reglas
 
 Si la mesa vacía, el ayudante y el cambio de puesto ya funcionan, no abras este chat.
 
@@ -203,7 +203,7 @@ Revisa solo estas reglas. No reescribas la pantalla ni las cuentas.
 Si ya funciona, no cambies código y dímelo.
 ```
 
-### Paso 5 — chat nuevo, modelo barato
+### Paso 5 — Composer 2.5
 
 ```text
 Agrega la faena de Agua y la ampliación de Pesca, copiando cómo ya funciona Pesca. Los requisitos están en «Industrias del piloto» de JobTycoon-Prompt-Opus55.md.
@@ -211,7 +211,7 @@ Agrega la faena de Agua y la ampliación de Pesca, copiando cómo ya funciona Pe
 Agua tiene tres puestos: captar, tratar y despachar. Pesca II agrega el lavado al final y solo se abre si Agua ya entregó. Los números van en configuración. No cambies la cuenta de TikTok ni generes dibujos.
 ```
 
-### Paso 6 — chat nuevo, modelo Opus
+### Paso 6 — Opus 5.5
 
 ```text
 Revisa solo estas dos reglas y agrega una prueba. No reescribas la pantalla ni la página del personaje.
@@ -220,7 +220,7 @@ Revisa solo estas dos reglas y agrega una prueba. No reescribas la pantalla ni l
 2. Una mejora comprada para el personaje entra al abrir el turno siguiente. El turno ya abierto no cambia sus números a mitad de una pieza.
 ```
 
-### Paso 7 — chat nuevo, modelo barato
+### Paso 7 — Composer 2.5
 
 ```text
 Agrega la página del personaje, como dicen «Web» y «Tareas por faena» en JobTycoon-Prompt-Opus55.md.
@@ -228,7 +228,7 @@ Agrega la página del personaje, como dicen «Web» y «Tareas por faena» en Jo
 Tiene que poder entrar con un TikTok de prueba, ver sus fichas, desbloquear y mejorar las tareas de cada faena, y equipar un accesorio pagado con fichas. Mejorar Pesca no mejora Agua. Una compra hecha con el turno ya abierto entra en el turno siguiente. No conectes todavía el Live real y no generes dibujos.
 ```
 
-### Paso 8 — chat nuevo, modelo Opus
+### Paso 8 — Opus 5.5
 
 ```text
 Conecta el chat real de TikFinity por WebSocket local, en ws://localhost:21213/. Antes de fijar los nombres de los campos, confirma el contrato vigente en https://tikfinity.zerody.one/es/tiktok/dapi.
@@ -242,7 +242,7 @@ No reescribas la simulación ni la pantalla. En el README deja los pasos para co
 
 No abras un chat con Opus para esto. Abre el generador, adjunta la imagen de referencia y pide una hoja por vez. Cada pedido lleva la fila de ese archivo en `docs/art/asset-contract.md`: ruta, tamaño de la hoja, tamaño de la celda, filas, colores y la descripción. Guarda el PNG en la ruta que dice esa fila.
 
-### Paso 10 — chat nuevo, modelo barato
+### Paso 10 — Composer 2.5
 
 ```text
 Sustituye los rectángulos por los PNG que ya están en la carpeta de assets, respetando docs/art/asset-contract.md. Agrega el zoom del interior: Z=1 muestra toda la faena y Z=2 acerca una mesa, con píxeles enteros. Si falta un PNG, deja el rectángulo de su tamaño. No cambies las reglas, las cuentas ni los pagos.

@@ -1,0 +1,20 @@
+---
+description: Cuenta TikTok automática y mejoras de tareas por faena
+globs: "**/*.{ts,tsx,sql}"
+alwaysApply: false
+---
+
+# Cuentas y faenas
+
+- El primer `!turno` con `userId` de TikTok crea la cuenta y sienta al jugador en el mismo paso. No hay pantalla previa ni segundo comando.
+- La clave es el `userId` estable del Live. El `@usuario` solo se muestra y se actualiza.
+- El siguiente Live recupera fichas, cosméticos y tareas. Un comentario repetido no abre otro puesto ni otra cuenta.
+- Cada faena tiene sus tareas. Subir Pesca no sube Agua. Se pueden mejorar todas las tareas de una misma faena.
+- Sentarse en el Live no exige haber desbloqueado la tarea. El desbloqueo y las mejoras compradas en la web entran en el turno siguiente, por snapshot al abrirlo.
+- La web entra con TikTok. Si el username coincide con una sola cuenta del Live, se vincula solo. Si no, vale el código de `!cuenta`.
+- Fichas y cosméticos no se venden por dinero ni por regalos.
+
+```ts
+// Mal: crear otro player porque cambió el nickname
+// Bien: buscar por tiktokUserId; si no existe, insertar y asignar puesto en la misma transacción
+```

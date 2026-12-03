@@ -1,0 +1,36 @@
+---
+description: Reparte JobTycoon para no gastar el modelo caro en relleno ni en dibujar sprites
+alwaysApply: true
+---
+
+# Economía de modelos
+
+El modelo caro cierra reglas que duelen si se rehacen. El resto se rellena sobre ese contrato, en sesiones cortas.
+
+## Modelo caro (Opus), solo si el pedido es de núcleo
+
+- Simulación del turno: colas, vacantes, un solo cobro, bots e intercambios.
+- Identidad TikTok, SQLite y que un `!turno` repetido no duplique puesto ni paga.
+- Dependencias entre Pesca y Agua.
+
+## Hacerlo sin ese modelo
+
+- HUD, CSS, páginas del personaje, copiar una estación ya definida, recetas en datos, README, verificador de PNG, rectángulos de respaldo.
+
+## Prohibido
+
+- Generar PNG, spritesheets o prompts largos para un generador de imágenes.
+- Reescribir el repo cuando el pedido es un módulo.
+- Inventar tamaños distintos a `docs/art/asset-contract.md`.
+- Frenar el arranque porque falta un PNG.
+
+## Forma de trabajo
+
+- Una sesión, un resultado que se pueda ejecutar.
+- Lee el contrato del módulo. No recargues `JobTycoon-Prompt-Opus55.md` si no hace falta.
+- Si falta arte, dibuja un rectángulo del tamaño de celda del contrato.
+
+```ts
+// Mal: generar un PNG o cambiar la mesa a 128×128 "para que se vea mejor"
+// Bien: cargar assets/stations/pesca_recepcion.png (96×64) o un rectángulo 96×64
+```

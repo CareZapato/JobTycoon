@@ -1,0 +1,20 @@
+---
+description: Tamaños y estilo pixel art 16 bits de JobTycoon
+globs: docs/art/**,assets/**
+alwaysApply: false
+---
+
+# Arte pixel
+
+Contrato completo: `docs/art/asset-contract.md`.
+
+- Estilo Super Nintendo: plano, contorno 1 px `#10203F`, máximo 15 colores + contorno, alfa 0 o 255.
+- Lienzo 288×512. Escala de pantalla entera (mínimo 2, 3 en 1080×1920). Zoom de interior solo Z=1 o Z=2, recorte alineado a 8 px.
+- Persona interior 32×48 en hoja 128×384. Portador 48×48 en hoja 192×240. Mesa 96×64.
+- Sin texto dentro del PNG. Sin hojas exportadas a 2×.
+- No generes los PNG finales ni prompts de generador. Si el archivo no está, el juego usa un rectángulo del `cell` del contrato.
+
+```txt
+Mal: mesa 200×150 porque "queda más grande en pantalla"
+Bien: 96×64; el zoom Z=2 y la escala S=3 la agrandan con píxeles enteros
+```
